@@ -1,23 +1,35 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import logoSource from "@/assets/brand/sentinel-logo-original.jpeg";
+import { AuthCard } from "@/components/auth/AuthCard";
+import { AuthLayout } from "@/components/auth/AuthLayout";
+import { LoginForm } from "@/components/auth/LoginForm";
+
+const title = "Sentinel AI — Acesse sua conta";
+const description =
+  "Entre na Sentinel AI para identificar riscos e acompanhar as ações da sua equipe com segurança.";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    links: [{ rel: "preload", as: "image", href: logoSource, fetchPriority: "high" }],
+  }),
+  component: LoginPage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function LoginPage() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <AuthLayout>
+      <AuthCard title="Acesse sua conta">
+        <LoginForm />
+      </AuthCard>
+    </AuthLayout>
   );
 }
