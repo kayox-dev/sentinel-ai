@@ -23,8 +23,7 @@ export type LoginField = keyof LoginValues;
 export type LoginErrors = Partial<Record<LoginField, string>>;
 
 export type LoginValidation =
-  | { ok: true; values: LoginValues }
-  | { ok: false; errors: LoginErrors };
+  { ok: true; values: LoginValues } | { ok: false; errors: LoginErrors };
 
 export function validateLogin(input: { email: string; password: string }): LoginValidation {
   const result = loginSchema.safeParse(input);
@@ -52,3 +51,35 @@ export const AUTH_UNAVAILABLE = {
   signUp: "A criação de conta ainda não está disponível.",
   google: "O acesso com Google ainda não está disponível.",
 } as const;
+
+export const minimumPasswordLength = 12;
+export const signupFields = ["fullName", "email", "password", "confirmation", "terms"] as const;
+export type SignupField = (typeof signupFields)[number];
+export type SignupErrors = Partial<Record<SignupField, string>>;
+export function validateSignup(data: FormData) {
+  const errors: SignupErrors = {};
+  const get = (key: SignupField) => String(data.get(key) ?? "");
+  if (!get("fullName").trim()) errors.fullName = "Informe seu nome completo.";
+  const email = emailSchema.safeParse(get("email"));
+  if (!email.success) errors.email = email.error.issues[0]?.message ?? "Informe um e-mail válido.";
+  const password = get("password");
+  if (!password.trim()) errors.password = "Informe uma senha.";
+  else if ([...password].length < minimumPasswordLength)
+    errors.password = "Use pelo menos " + minimumPasswordLength + " caracteres.";
+  else if (password.length > 128) errors.password = "Use no máximo 128 caracteres.";
+  if (!get("confirmation")) errors.confirmation = "Confirme sua senha.";
+  else if (password !== get("confirmation")) errors.confirmation = "As senhas não coincidem.";
+  if (!data.has("terms")) errors.terms = "Aceite os termos e a política para continuar.";
+  return errors;
+}
+export function passwordStrength(value: string) {
+  const n = [...value].length;
+  const unique = new Set(value).size;
+  const groups = [/\p{Ll}/u, /\p{Lu}/u, /\p{N}/u, /[^\p{L}\p{N}]/u].filter((re) =>
+    re.test(value),
+  ).length;
+  if (!n) return 0;
+  if (n < 8 || unique < 5) return 1;
+  if (n < minimumPasswordLength || unique < 7) return 2;
+  return (n >= 16 || groups >= 4) && unique >= 10 ? 4 : 3;
+}

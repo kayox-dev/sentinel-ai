@@ -4,6 +4,7 @@ import { BackgroundWaves } from "@/components/brand/BackgroundWaves";
 import { SentinelLogo } from "@/components/brand/SentinelLogo";
 
 interface AuthLayoutProps {
+  signup?: boolean;
   /** The form card shown on the right (or alone on phones). */
   children: ReactNode;
   /** Headline of the brand panel. Defaults to the Sentinel AI message. */
@@ -33,15 +34,19 @@ function DefaultHeadline() {
  */
 export function AuthLayout({
   children,
+  signup = false,
   headline = <DefaultHeadline />,
   subtitle = "Identifique riscos e acompanhe as ações da sua equipe.",
 }: AuthLayoutProps) {
   return (
-    <div className="relative flex min-h-dvh w-full overflow-x-clip bg-background text-foreground">
+    <div
+      data-signup={signup || undefined}
+      className="relative flex min-h-dvh w-full overflow-x-clip bg-background text-foreground"
+    >
       {/* Brand panel */}
       <aside
         aria-label="Sentinel AI"
-        className="relative hidden min-h-dvh w-[53%] shrink-0 overflow-hidden bg-brand-surface bg-(image:--gradient-brand-surface) md:block"
+        className="sticky top-0 hidden h-dvh w-[53%] shrink-0 overflow-hidden bg-brand-surface bg-(image:--gradient-brand-surface) md:block"
       >
         <BackgroundWaves />
 
@@ -52,7 +57,10 @@ export function AuthLayout({
           <SentinelLogo />
         </div>
 
-        <div className="absolute top-[36.5%] right-[2vw] left-[6.2vw]">
+        <div
+          key={String(signup)}
+          className="auth-message absolute top-[36.5%] right-[2vw] left-[6.2vw]"
+        >
           <p
             className="animate-enter-rise font-display text-[clamp(1.625rem,min(4.1vw,7.3vh),6rem)] leading-[1.12] font-bold tracking-[-0.04em] text-foreground"
             style={delay(120)}
@@ -77,7 +85,11 @@ export function AuthLayout({
           <SentinelLogo />
         </div>
 
-        <div className="animate-enter-rise w-full max-w-[540px]" style={delay(160)}>
+        <div
+          key={String(signup)}
+          className="animate-enter-rise w-full max-w-[540px]"
+          style={delay(160)}
+        >
           {children}
         </div>
       </main>
