@@ -28,7 +28,10 @@ function LoginPage() {
   const navigate = Route.useNavigate();
   return (
     <AuthCard title="Acesse sua conta">
-      <LoginForm onCreateAccount={() => void navigate({ to: "/cadastro" })} />
+      <LoginForm
+        onForgotPassword={() => void navigate({ to: "/recuperar-senha" })}
+        onCreateAccount={() => void navigate({ to: "/cadastro" })}
+      />
     </AuthCard>
   );
 }

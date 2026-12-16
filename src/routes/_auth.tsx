@@ -1,12 +1,15 @@
+import { useState } from "react";
+import { VerificationAddress } from "@/hooks/use-verification-address";
 import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 export const Route = createFileRoute("/_auth")({ component: AuthShell });
 function AuthShell() {
-  const signup = useRouterState({
-    select: (s) => s.location.pathname.replace(/\/$/, "") === "/cadastro",
-  });
+  const [maskedEmail, setMaskedEmail] = useState<string | null>(null);
+  const page = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") });
+  const signup = page === "/cadastro";
   return (
     <AuthLayout
+      page={page}
       signup={signup}
       headline={
         signup ? (
@@ -21,7 +24,9 @@ function AuthShell() {
       }
       subtitle={signup ? "Crie sua conta e comece a gerenciar seus riscos digitais." : undefined}
     >
-      <Outlet />
+      <VerificationAddress.Provider value={{ maskedEmail, setMaskedEmail }}>
+        <Outlet />
+      </VerificationAddress.Provider>
     </AuthLayout>
   );
 }

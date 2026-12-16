@@ -5,6 +5,7 @@ import { SentinelLogo } from "@/components/brand/SentinelLogo";
 
 interface AuthLayoutProps {
   signup?: boolean;
+  page?: string;
   /** The form card shown on the right (or alone on phones). */
   children: ReactNode;
   /** Headline of the brand panel. Defaults to the Sentinel AI message. */
@@ -35,6 +36,7 @@ function DefaultHeadline() {
 export function AuthLayout({
   children,
   signup = false,
+  page,
   headline = <DefaultHeadline />,
   subtitle = "Identifique riscos e acompanhe as ações da sua equipe.",
 }: AuthLayoutProps) {
@@ -85,11 +87,7 @@ export function AuthLayout({
           <SentinelLogo />
         </div>
 
-        <div
-          key={String(signup)}
-          className="animate-enter-rise w-full max-w-[540px]"
-          style={delay(160)}
-        >
+        <div key={page} className="auth-panel w-full max-w-[540px]">
           {children}
         </div>
       </main>

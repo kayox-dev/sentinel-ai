@@ -139,6 +139,7 @@
   /* Motion */
   --duration-fast: 180ms;
   --duration-base: 220ms;
+  --duration-panel: 320ms;
   --duration-enter: 600ms;
   --ease-standard: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
@@ -353,4 +354,61 @@
   .signup-stack div:has(> label) {
     min-height: 21px;
   }
+}
+
+.auth-panel {
+  animation: enter-rise var(--duration-panel) var(--ease-emphasis) both;
+}
+.flow-card {
+  animation: enter-fade var(--duration-panel) var(--ease-standard) both;
+}
+.flow-card h1 {
+  font-size: clamp(1.5rem, 7.7cqi, 2.15rem);
+}
+.flow-card button[type="submit"],
+.flow-card button[aria-describedby="resend-time"] {
+  font-size: clamp(1rem, 4.8cqi, 1.125rem);
+  padding-inline: 0.75rem;
+  line-height: 1.2;
+}
+.flow-card input {
+  scroll-margin-block: 5rem;
+}
+@media (max-width: 767px) {
+  .flow-card {
+    padding: 1.75rem clamp(1.125rem, 6vw, 2rem);
+  }
+}
+@media (max-height: 760px) {
+  .flow-card {
+    padding-block: 1.5rem;
+  }
+}
+@keyframes auth-confirm {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  70% {
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes mail-lift {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.auth-check {
+  animation: auth-confirm var(--duration-panel) var(--ease-standard) both;
+}
+.auth-mail {
+  animation: mail-lift 3.6s ease-in-out infinite;
 }

@@ -13,6 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as AuthCadastroRouteImport } from './routes/_auth.cadastro'
 import { Route as AuthLoginRouteImport } from './routes/_auth.login'
+import { Route as AuthRecuperarSenhaRouteImport } from './routes/_auth.recuperar-senha'
+import { Route as AuthRedefinirSenhaRouteImport } from './routes/_auth.redefinir-senha'
+import { Route as AuthVerificarEmailRouteImport } from './routes/_auth.verificar-email'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -33,16 +36,37 @@ const AuthLoginRoute = AuthLoginRouteImport.update({
   path: '/login',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthRecuperarSenhaRoute = AuthRecuperarSenhaRouteImport.update({
+  id: '/recuperar-senha',
+  path: '/recuperar-senha',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthRedefinirSenhaRoute = AuthRedefinirSenhaRouteImport.update({
+  id: '/redefinir-senha',
+  path: '/redefinir-senha',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthVerificarEmailRoute = AuthVerificarEmailRouteImport.update({
+  id: '/verificar-email',
+  path: '/verificar-email',
+  getParentRoute: () => AuthRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/cadastro': typeof AuthCadastroRoute
   '/login': typeof AuthLoginRoute
+  '/recuperar-senha': typeof AuthRecuperarSenhaRoute
+  '/redefinir-senha': typeof AuthRedefinirSenhaRoute
+  '/verificar-email': typeof AuthVerificarEmailRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/cadastro': typeof AuthCadastroRoute
   '/login': typeof AuthLoginRoute
+  '/recuperar-senha': typeof AuthRecuperarSenhaRoute
+  '/redefinir-senha': typeof AuthRedefinirSenhaRoute
+  '/verificar-email': typeof AuthVerificarEmailRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -50,13 +74,36 @@ export interface FileRoutesById {
   '/_auth': typeof AuthRouteWithChildren
   '/_auth/cadastro': typeof AuthCadastroRoute
   '/_auth/login': typeof AuthLoginRoute
+  '/_auth/recuperar-senha': typeof AuthRecuperarSenhaRoute
+  '/_auth/redefinir-senha': typeof AuthRedefinirSenhaRoute
+  '/_auth/verificar-email': typeof AuthVerificarEmailRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cadastro' | '/login'
+  fullPaths:
+    | '/'
+    | '/cadastro'
+    | '/login'
+    | '/recuperar-senha'
+    | '/redefinir-senha'
+    | '/verificar-email'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cadastro' | '/login'
-  id: '__root__' | '/' | '/_auth' | '/_auth/cadastro' | '/_auth/login'
+  to:
+    | '/'
+    | '/cadastro'
+    | '/login'
+    | '/recuperar-senha'
+    | '/redefinir-senha'
+    | '/verificar-email'
+  id:
+    | '__root__'
+    | '/'
+    | '/_auth'
+    | '/_auth/cadastro'
+    | '/_auth/login'
+    | '/_auth/recuperar-senha'
+    | '/_auth/redefinir-senha'
+    | '/_auth/verificar-email'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -94,17 +141,44 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthLoginRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_auth/recuperar-senha': {
+      id: '/_auth/recuperar-senha'
+      path: '/recuperar-senha'
+      fullPath: '/recuperar-senha'
+      preLoaderRoute: typeof AuthRecuperarSenhaRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/redefinir-senha': {
+      id: '/_auth/redefinir-senha'
+      path: '/redefinir-senha'
+      fullPath: '/redefinir-senha'
+      preLoaderRoute: typeof AuthRedefinirSenhaRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/verificar-email': {
+      id: '/_auth/verificar-email'
+      path: '/verificar-email'
+      fullPath: '/verificar-email'
+      preLoaderRoute: typeof AuthVerificarEmailRouteImport
+      parentRoute: typeof AuthRoute
+    }
   }
 }
 
 interface AuthRouteChildren {
   AuthCadastroRoute: typeof AuthCadastroRoute
   AuthLoginRoute: typeof AuthLoginRoute
+  AuthRecuperarSenhaRoute: typeof AuthRecuperarSenhaRoute
+  AuthRedefinirSenhaRoute: typeof AuthRedefinirSenhaRoute
+  AuthVerificarEmailRoute: typeof AuthVerificarEmailRoute
 }
 
 const AuthRouteChildren: AuthRouteChildren = {
   AuthCadastroRoute: AuthCadastroRoute,
   AuthLoginRoute: AuthLoginRoute,
+  AuthRecuperarSenhaRoute: AuthRecuperarSenhaRoute,
+  AuthRedefinirSenhaRoute: AuthRedefinirSenhaRoute,
+  AuthVerificarEmailRoute: AuthVerificarEmailRoute,
 }
 
 const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
