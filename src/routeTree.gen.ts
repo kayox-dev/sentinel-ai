@@ -11,11 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthRouteImport } from './routes/_auth'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthCadastroRouteImport } from './routes/_auth.cadastro'
 import { Route as AuthLoginRouteImport } from './routes/_auth.login'
 import { Route as AuthRecuperarSenhaRouteImport } from './routes/_auth.recuperar-senha'
 import { Route as AuthRedefinirSenhaRouteImport } from './routes/_auth.redefinir-senha'
 import { Route as AuthVerificarEmailRouteImport } from './routes/_auth.verificar-email'
+import { Route as AuthenticatedContaRouteImport } from './routes/_authenticated/conta'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,6 +26,10 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const AuthRoute = AuthRouteImport.update({
   id: '/_auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCadastroRoute = AuthCadastroRouteImport.update({
@@ -51,6 +57,11 @@ const AuthVerificarEmailRoute = AuthVerificarEmailRouteImport.update({
   path: '/verificar-email',
   getParentRoute: () => AuthRoute,
 } as any)
+const AuthenticatedContaRoute = AuthenticatedContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -59,6 +70,7 @@ export interface FileRoutesByFullPath {
   '/recuperar-senha': typeof AuthRecuperarSenhaRoute
   '/redefinir-senha': typeof AuthRedefinirSenhaRoute
   '/verificar-email': typeof AuthVerificarEmailRoute
+  '/conta': typeof AuthenticatedContaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -67,16 +79,19 @@ export interface FileRoutesByTo {
   '/recuperar-senha': typeof AuthRecuperarSenhaRoute
   '/redefinir-senha': typeof AuthRedefinirSenhaRoute
   '/verificar-email': typeof AuthVerificarEmailRoute
+  '/conta': typeof AuthenticatedContaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/_auth': typeof AuthRouteWithChildren
   '/_auth/cadastro': typeof AuthCadastroRoute
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/recuperar-senha': typeof AuthRecuperarSenhaRoute
   '/_auth/redefinir-senha': typeof AuthRedefinirSenhaRoute
   '/_auth/verificar-email': typeof AuthVerificarEmailRoute
+  '/_authenticated/conta': typeof AuthenticatedContaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -87,6 +102,7 @@ export interface FileRouteTypes {
     | '/recuperar-senha'
     | '/redefinir-senha'
     | '/verificar-email'
+    | '/conta'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -95,19 +111,23 @@ export interface FileRouteTypes {
     | '/recuperar-senha'
     | '/redefinir-senha'
     | '/verificar-email'
+    | '/conta'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/_auth'
     | '/_auth/cadastro'
     | '/_auth/login'
     | '/_auth/recuperar-senha'
     | '/_auth/redefinir-senha'
     | '/_auth/verificar-email'
+    | '/_authenticated/conta'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRouteWithChildren
 }
 
@@ -125,6 +145,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_auth/cadastro': {
@@ -162,8 +189,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthVerificarEmailRouteImport
       parentRoute: typeof AuthRoute
     }
+    '/_authenticated/conta': {
+      id: '/_authenticated/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof AuthenticatedContaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedContaRoute: typeof AuthenticatedContaRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedContaRoute: AuthenticatedContaRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
 interface AuthRouteChildren {
   AuthCadastroRoute: typeof AuthCadastroRoute
@@ -185,6 +230,7 @@ const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRouteWithChildren,
 }
 export const routeTree = rootRouteImport

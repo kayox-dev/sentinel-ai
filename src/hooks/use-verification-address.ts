@@ -1,6 +1,6 @@
 import { createContext, useContext } from "react";
 export const VerificationAddress = createContext<{
-  maskedEmail: string | null;
-  setMaskedEmail: (address: string) => void;
-}>({ maskedEmail: null, setMaskedEmail: () => {} });
+  email: string | null;
+  setEmail: (address: string) => void;
+}>({ email: null, setEmail: () => {} });
 export const useVerificationAddress = () => useContext(VerificationAddress);

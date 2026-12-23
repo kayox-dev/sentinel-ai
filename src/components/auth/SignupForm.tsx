@@ -7,19 +7,26 @@ import { AuthLinkButton } from "./AuthLinkButton";
 import { AuthNotice } from "./AuthNotice";
 import { AuthSubmitButton } from "./AuthSubmitButton";
 import { GoogleButton } from "./GoogleButton";
+import { LovableButton } from "./LovableButton";
 import {
   signupFields,
   validateSignup,
+  type AuthActionResult,
   type SignupErrors,
   type SignupField,
 } from "@/lib/auth-validation";
 
-export function SignupForm({
-  onGoogle,
-  onSubmit,
-}: { onGoogle?: () => void; onSubmit?: (data: FormData) => void } = {}) {
+interface SignupFormProps {
+  onGoogle?: () => Promise<AuthActionResult>;
+  onLovable?: () => Promise<AuthActionResult>;
+  onSubmit?: (data: FormData) => Promise<AuthActionResult>;
+}
+
+export function SignupForm({ onGoogle, onLovable, onSubmit }: SignupFormProps = {}) {
   const [errors, setErrors] = useState<SignupErrors>({});
   const [notice, setNotice] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [socialLoading, setSocialLoading] = useState<"google" | "lovable" | null>(null);
   const [documentTitle, setDocumentTitle] = useState("");
   const dialog = useRef<HTMLDialogElement>(null);
   const feedback = useRef<HTMLDivElement>(null);
@@ -37,8 +44,9 @@ export function SignupForm({
     setErrors(next);
     return next;
   }
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (loading || socialLoading) return;
     const form = event.currentTarget;
     submitted.current = true;
     setNotice("");
@@ -48,11 +56,45 @@ export function SignupForm({
       (form.elements.namedItem(first) as HTMLInputElement).focus();
       return;
     }
-    if (onSubmit) onSubmit(new FormData(form));
+    const data = new FormData(form);
     submitted.current = false;
     touched.current.clear();
     reset((x) => x + 1);
-    if (!onSubmit) announce("O cadastro ainda não está disponível. Nenhum dado foi enviado.");
+    if (!onSubmit) {
+      announce("O cadastro ainda não está disponível. Nenhum dado foi enviado.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const result = await onSubmit(data);
+      if (result.status !== "success") announce(result.message);
+    } catch {
+      announce("Não foi possível concluir o cadastro. Tente novamente.");
+    } finally {
+      setLoading(false);
+    }
+  }
+  async function social(provider: "google" | "lovable") {
+    if (loading || socialLoading) return;
+    const action = provider === "google" ? onGoogle : onLovable;
+    if (!action) {
+      announce(
+        provider === "google"
+          ? "O cadastro com Google ainda não está disponível."
+          : "O cadastro com Lovable ainda não está disponível.",
+      );
+      return;
+    }
+    setNotice("");
+    setSocialLoading(provider);
+    try {
+      const result = await action();
+      if (result.status !== "success") announce(result.message);
+    } catch {
+      announce("Não foi possível continuar o acesso social. Tente novamente.");
+    } finally {
+      setSocialLoading(null);
+    }
   }
   function legal(title: string) {
     return (
@@ -94,6 +136,7 @@ export function SignupForm({
           label="Nome completo"
           autoComplete="name"
           placeholder="Seu nome completo"
+          maxLength={120}
           icon={User}
           error={errors.fullName}
         />
@@ -138,7 +181,9 @@ export function SignupForm({
             </p>
           )}
         </div>
-        <AuthSubmitButton>Criar conta</AuthSubmitButton>
+        <AuthSubmitButton loading={loading} loadingLabel="Criando conta…">
+          Criar conta
+        </AuthSubmitButton>
       </form>
       <div className="flex flex-col gap-(--signup-gap) mt-(--signup-gap)">
         <div
@@ -151,9 +196,12 @@ export function SignupForm({
           <span className="h-px flex-1 bg-border" />
         </div>
         <GoogleButton
-          onClick={() =>
-            onGoogle ? onGoogle() : announce("O cadastro com Google ainda não está disponível.")
-          }
+          disabled={loading || socialLoading !== null}
+          onClick={() => void social("google")}
+        />
+        <LovableButton
+          disabled={loading || socialLoading !== null}
+          onClick={() => void social("lovable")}
         />
         <p className="text-center text-base text-foreground/90">
           Já possui uma conta?{" "}

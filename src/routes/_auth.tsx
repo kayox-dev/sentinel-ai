@@ -4,7 +4,7 @@ import { createFileRoute, Outlet, useRouterState } from "@tanstack/react-router"
 import { AuthLayout } from "@/components/auth/AuthLayout";
 export const Route = createFileRoute("/_auth")({ component: AuthShell });
 function AuthShell() {
-  const [maskedEmail, setMaskedEmail] = useState<string | null>(null);
+  const [email, setEmail] = useState<string | null>(null);
   const page = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") });
   const signup = page === "/cadastro";
   return (
@@ -24,7 +24,7 @@ function AuthShell() {
       }
       subtitle={signup ? "Crie sua conta e comece a gerenciar seus riscos digitais." : undefined}
     >
-      <VerificationAddress.Provider value={{ maskedEmail, setMaskedEmail }}>
+      <VerificationAddress.Provider value={{ email, setEmail }}>
         <Outlet />
       </VerificationAddress.Provider>
     </AuthLayout>

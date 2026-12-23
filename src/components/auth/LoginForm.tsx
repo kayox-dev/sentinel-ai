@@ -6,6 +6,7 @@ import { AuthLinkButton } from "@/components/auth/AuthLinkButton";
 import { AuthNotice } from "@/components/auth/AuthNotice";
 import { AuthSubmitButton } from "@/components/auth/AuthSubmitButton";
 import { GoogleButton } from "@/components/auth/GoogleButton";
+import { LovableButton } from "@/components/auth/LovableButton";
 import {
   AUTH_UNAVAILABLE,
   emailSchema,
@@ -24,6 +25,7 @@ export interface LoginFormProps {
    */
   onSubmit?: (values: LoginValues) => Promise<AuthActionResult>;
   onGoogle?: () => Promise<AuthActionResult>;
+  onLovable?: () => Promise<AuthActionResult>;
   onForgotPassword?: () => void;
   onCreateAccount?: () => void;
 }
@@ -38,12 +40,19 @@ function fieldError(field: LoginField, value: string): string | undefined {
   return result.success ? undefined : result.error.issues[0]?.message;
 }
 
-export function LoginForm({ onSubmit, onGoogle, onForgotPassword, onCreateAccount }: LoginFormProps) {
+export function LoginForm({
+  onSubmit,
+  onGoogle,
+  onLovable,
+  onForgotPassword,
+  onCreateAccount,
+}: LoginFormProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<LoginErrors>({});
   const [loading, setLoading] = useState(false);
+  const [socialLoading, setSocialLoading] = useState<"google" | "lovable" | null>(null);
   const [notice, setNotice] = useState<{ message: string; key: number } | null>(null);
 
   const emailRef = useRef<HTMLInputElement>(null);
@@ -107,15 +116,21 @@ export function LoginForm({ onSubmit, onGoogle, onForgotPassword, onCreateAccoun
     }
   }
 
-  async function handleGoogle() {
-    if (!onGoogle) {
-      announce(AUTH_UNAVAILABLE.google);
+  async function handleSocial(provider: "google" | "lovable") {
+    if (loading || socialLoading) return;
+    const action = provider === "google" ? onGoogle : onLovable;
+    if (!action) {
+      announce(provider === "google" ? AUTH_UNAVAILABLE.google : AUTH_UNAVAILABLE.lovable);
       return;
     }
+    setNotice(null);
+    setSocialLoading(provider);
     try {
-      report(await onGoogle());
+      report(await action());
     } catch {
-      announce("Não foi possível continuar com Google. Tente novamente.");
+      announce("Não foi possível continuar o acesso social. Tente novamente.");
+    } finally {
+      setSocialLoading(null);
     }
   }
 
@@ -207,7 +222,16 @@ export function LoginForm({ onSubmit, onGoogle, onForgotPassword, onCreateAccoun
         <span className="h-px flex-1 bg-border" />
       </div>
 
-      <GoogleButton disabled={loading} onClick={handleGoogle} />
+      <div className="space-y-3">
+        <GoogleButton
+          disabled={loading || socialLoading !== null}
+          onClick={() => void handleSocial("google")}
+        />
+        <LovableButton
+          disabled={loading || socialLoading !== null}
+          onClick={() => void handleSocial("lovable")}
+        />
+      </div>
 
       <p className="mt-6 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-center text-base text-foreground/90">
         <span>Não tem uma conta?</span>

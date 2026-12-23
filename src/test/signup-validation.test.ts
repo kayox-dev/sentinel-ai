@@ -2,6 +2,15 @@ import { describe, expect, it } from "vitest";
 import { passwordStrength, signupFields, validateSignup } from "@/lib/auth-validation";
 
 describe("Cadastro", () => {
+  it("limita o nome completo a 120 caracteres", () => {
+    const data = new FormData();
+    data.set("fullName", "a".repeat(121));
+    data.set("email", "nome@empresa.com");
+    data.set("password", "Exemplo longo 123");
+    data.set("confirmation", "Exemplo longo 123");
+    data.set("terms", "on");
+    expect(validateSignup(data).fullName).toBe("O nome deve ter no máximo 120 caracteres.");
+  });
   it("exige todos os campos e o aceite", () => {
     expect(Object.keys(validateSignup(new FormData()))).toEqual(signupFields);
   });

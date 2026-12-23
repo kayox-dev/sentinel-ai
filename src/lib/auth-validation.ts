@@ -50,6 +50,7 @@ export const AUTH_UNAVAILABLE = {
   forgotPassword: "A recuperação de senha ainda não está disponível.",
   signUp: "A criação de conta ainda não está disponível.",
   google: "O acesso com Google ainda não está disponível.",
+  lovable: "O acesso com Lovable ainda não está disponível.",
 } as const;
 
 export const minimumPasswordLength = 12;
@@ -60,6 +61,8 @@ export function validateSignup(data: FormData) {
   const errors: SignupErrors = {};
   const get = (key: SignupField) => String(data.get(key) ?? "");
   if (!get("fullName").trim()) errors.fullName = "Informe seu nome completo.";
+  else if (get("fullName").trim().length > 120)
+    errors.fullName = "O nome deve ter no máximo 120 caracteres.";
   const email = emailSchema.safeParse(get("email"));
   if (!email.success) errors.email = email.error.issues[0]?.message ?? "Informe um e-mail válido.";
   Object.assign(errors, validatePasswords(data));
