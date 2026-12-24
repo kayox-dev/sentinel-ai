@@ -13,7 +13,10 @@ export const Route = createFileRoute("/_auth/verificar-email")({
       { title: "Sentinel AI — Verificar e-mail" },
       { name: "description", content: "Confirme seu e-mail para ativar sua conta Sentinel AI." },
       { property: "og:title", content: "Sentinel AI — Verificar e-mail" },
-      { property: "og:description", content: "Confirme seu e-mail para ativar sua conta Sentinel AI." },
+      {
+        property: "og:description",
+        content: "Confirme seu e-mail para ativar sua conta Sentinel AI.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -39,17 +42,14 @@ function Page() {
   }, []);
 
   const simulated = import.meta.env.DEV && preview === "fluxo";
-  const address =
-    email ?? (import.meta.env.DEV && preview ? "ana@example.com" : null);
+  const address = email ?? (import.meta.env.DEV && preview ? "ana@example.com" : null);
 
   return (
     <EmailVerification
       key={preview}
       verified={(import.meta.env.DEV && preview === "sucesso") || verified}
       maskedEmail={address ? maskEmail(address) : undefined}
-      onResend={
-        simulated ? previewRequest : address ? () => resendSignupEmail(address) : undefined
-      }
+      onResend={simulated ? previewRequest : address ? () => resendSignupEmail(address) : undefined}
       onContinue={() => void navigate({ to: "/conta" })}
     />
   );

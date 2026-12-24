@@ -1,10 +1,6 @@
 import { useState } from "react";
 import { queryOptions, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import {
-  createFileRoute,
-  useNavigate,
-  type ErrorComponentProps,
-} from "@tanstack/react-router";
+import { createFileRoute, useNavigate, type ErrorComponentProps } from "@tanstack/react-router";
 import { CheckCircle2, Mail, User } from "lucide-react";
 
 import { AuthCard } from "@/components/auth/AuthCard";

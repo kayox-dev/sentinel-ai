@@ -17,7 +17,10 @@ export const Route = createFileRoute("/_auth/cadastro")({
       { title: "Sentinel AI — Crie sua conta" },
       { name: "description", content: "Crie sua conta Sentinel AI com confirmação de e-mail." },
       { property: "og:title", content: "Sentinel AI — Crie sua conta" },
-      { property: "og:description", content: "Crie sua conta Sentinel AI com confirmação de e-mail." },
+      {
+        property: "og:description",
+        content: "Crie sua conta Sentinel AI com confirmação de e-mail.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

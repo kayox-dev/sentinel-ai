@@ -61,7 +61,11 @@ export const AuthInput = forwardRef<HTMLInputElement, AuthInputProps>(function A
       </div>
 
       {error ? (
-        <p id={errorId} role="alert" className="animate-notice-in text-sm leading-snug text-destructive-soft">
+        <p
+          id={errorId}
+          role="alert"
+          className="animate-notice-in text-sm leading-snug text-destructive-soft"
+        >
           {error}
         </p>
       ) : null}

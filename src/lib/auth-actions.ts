@@ -21,8 +21,10 @@ function failure(error: unknown, fallback: string): AuthActionResult {
   const messages: Record<string, string> = {
     invalid_credentials: "E-mail ou senha não conferem.",
     email_not_confirmed: "Confirme seu e-mail antes de entrar. Você pode reenviar a confirmação.",
-    user_already_exists: "Já existe uma conta com este e-mail. Tente entrar ou recuperar sua senha.",
-    over_email_send_rate_limit: "Muitas solicitações em pouco tempo. Aguarde antes de tentar novamente.",
+    user_already_exists:
+      "Já existe uma conta com este e-mail. Tente entrar ou recuperar sua senha.",
+    over_email_send_rate_limit:
+      "Muitas solicitações em pouco tempo. Aguarde antes de tentar novamente.",
     over_request_rate_limit: "Muitas tentativas em pouco tempo. Aguarde antes de tentar novamente.",
     same_password: "Escolha uma senha diferente da atual.",
     weak_password: "Escolha uma senha mais segura e tente novamente.",
@@ -48,9 +50,7 @@ export async function signUpAccount(values: SignupValues): Promise<AuthActionRes
       emailRedirectTo: `${window.location.origin}/verificar-email`,
     },
   });
-  return error
-    ? failure(error, "Não foi possível criar sua conta. Tente novamente.")
-    : success;
+  return error ? failure(error, "Não foi possível criar sua conta. Tente novamente.") : success;
 }
 
 export async function signInWithSocial(provider: SocialProvider): Promise<AuthActionResult> {

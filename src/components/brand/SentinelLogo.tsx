@@ -35,7 +35,14 @@ export function SentinelMark({ className, title }: SentinelMarkProps) {
     >
       <defs>
         {/* invert(1) followed by contrast(1.2): out = 1.2 * (1 - in) - 0.1 */}
-        <filter id={filterId} colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%">
+        <filter
+          id={filterId}
+          colorInterpolationFilters="sRGB"
+          x="0"
+          y="0"
+          width="100%"
+          height="100%"
+        >
           <feComponentTransfer>
             <feFuncR type="linear" slope={-1.2} intercept={1.1} />
             <feFuncG type="linear" slope={-1.2} intercept={1.1} />

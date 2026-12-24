@@ -179,7 +179,8 @@ export function LoginForm({
           disabled={loading}
           onChange={(event) => {
             setPassword(event.target.value);
-            if (errors.password) setFieldError("password", fieldError("password", event.target.value));
+            if (errors.password)
+              setFieldError("password", fieldError("password", event.target.value));
           }}
           labelAction={
             <AuthLinkButton

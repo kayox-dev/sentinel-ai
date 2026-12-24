@@ -30,28 +30,63 @@ export function BackgroundWaves({ className }: BackgroundWavesProps) {
       className={cn("pointer-events-none absolute inset-0 h-full w-full", className)}
     >
       <defs>
-        <linearGradient id={`${id}-back`} gradientUnits="userSpaceOnUse" x1="0" y1="700" x2="0" y2="941">
+        <linearGradient
+          id={`${id}-back`}
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="700"
+          x2="0"
+          y2="941"
+        >
           <stop offset="0" style={{ stopColor: "var(--primary)", stopOpacity: 0.2 }} />
           <stop offset="0.45" style={{ stopColor: "var(--primary)", stopOpacity: 0.13 }} />
           <stop offset="1" style={{ stopColor: "var(--primary)", stopOpacity: 0.03 }} />
         </linearGradient>
-        <linearGradient id={`${id}-back-fade`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="0">
+        <linearGradient
+          id={`${id}-back-fade`}
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="880"
+          y2="0"
+        >
           <stop offset="0" stopColor="white" stopOpacity="0.25" />
           <stop offset="0.25" stopColor="white" stopOpacity="1" />
           <stop offset="0.7" stopColor="white" stopOpacity="0.9" />
           <stop offset="1" stopColor="white" stopOpacity="0.35" />
         </linearGradient>
-        <mask id={`${id}-back-mask`} maskUnits="userSpaceOnUse" x="-40" y="560" width="960" height="440">
+        <mask
+          id={`${id}-back-mask`}
+          maskUnits="userSpaceOnUse"
+          x="-40"
+          y="560"
+          width="960"
+          height="440"
+        >
           <rect x="-40" y="560" width="960" height="440" fill={ref("back-fade")} />
         </mask>
 
-        <linearGradient id={`${id}-depth`} gradientUnits="userSpaceOnUse" x1="0" y1="700" x2="0" y2="960">
+        <linearGradient
+          id={`${id}-depth`}
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="700"
+          x2="0"
+          y2="960"
+        >
           <stop offset="0" style={{ stopColor: "var(--primary)", stopOpacity: 0.16 }} />
           <stop offset="1" style={{ stopColor: "var(--primary)", stopOpacity: 0.05 }} />
         </linearGradient>
 
         {/* Brightest just left of center, fading to both sides, like the reference */}
-        <linearGradient id={`${id}-band`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="0">
+        <linearGradient
+          id={`${id}-band`}
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="880"
+          y2="0"
+        >
           <stop offset="0" style={{ stopColor: "var(--primary)", stopOpacity: 0 }} />
           <stop offset="0.2" style={{ stopColor: "var(--primary)", stopOpacity: 0.3 }} />
           <stop offset="0.5" style={{ stopColor: "var(--primary)", stopOpacity: 0.95 }} />
@@ -59,16 +94,37 @@ export function BackgroundWaves({ className }: BackgroundWavesProps) {
           <stop offset="1" style={{ stopColor: "var(--primary)", stopOpacity: 0.22 }} />
         </linearGradient>
         {/* Fades the band from the crest down to its lower edge */}
-        <linearGradient id={`${id}-band-fade`} gradientUnits="userSpaceOnUse" x1="470" y1="760" x2="560" y2="900">
+        <linearGradient
+          id={`${id}-band-fade`}
+          gradientUnits="userSpaceOnUse"
+          x1="470"
+          y1="760"
+          x2="560"
+          y2="900"
+        >
           <stop offset="0" stopColor="white" stopOpacity="1" />
           <stop offset="0.35" stopColor="white" stopOpacity="0.55" />
           <stop offset="1" stopColor="white" stopOpacity="0.04" />
         </linearGradient>
-        <mask id={`${id}-band-mask`} maskUnits="userSpaceOnUse" x="-40" y="560" width="960" height="440">
+        <mask
+          id={`${id}-band-mask`}
+          maskUnits="userSpaceOnUse"
+          x="-40"
+          y="560"
+          width="960"
+          height="440"
+        >
           <rect x="-40" y="560" width="960" height="440" fill={ref("band-fade")} />
         </mask>
 
-        <linearGradient id={`${id}-crest`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="880" y2="0">
+        <linearGradient
+          id={`${id}-crest`}
+          gradientUnits="userSpaceOnUse"
+          x1="0"
+          y1="0"
+          x2="880"
+          y2="0"
+        >
           <stop offset="0" style={{ stopColor: "var(--primary)", stopOpacity: 0 }} />
           <stop offset="0.28" style={{ stopColor: "var(--primary)", stopOpacity: 0.55 }} />
           <stop offset="0.6" style={{ stopColor: "var(--primary-hover)", stopOpacity: 1 }} />

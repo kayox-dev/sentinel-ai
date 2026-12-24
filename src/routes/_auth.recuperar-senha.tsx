@@ -21,7 +21,9 @@ export const Route = createFileRoute("/_auth/recuperar-senha")({
 function Page() {
   const { preview } = Route.useSearch();
   const simulated =
-    import.meta.env.DEV && (preview === "fluxo" || preview === "enviado") ? previewRequest : undefined;
+    import.meta.env.DEV && (preview === "fluxo" || preview === "enviado")
+      ? previewRequest
+      : undefined;
 
   return (
     <RecoveryForm

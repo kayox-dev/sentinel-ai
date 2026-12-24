@@ -6,7 +6,10 @@ describe("login validation", () => {
   it("accepts a well-formed corporate e-mail with a password and trims the e-mail", () => {
     const result = validateLogin({ email: "  nome@empresa.com ", password: "segredo" });
 
-    expect(result).toEqual({ ok: true, values: { email: "nome@empresa.com", password: "segredo" } });
+    expect(result).toEqual({
+      ok: true,
+      values: { email: "nome@empresa.com", password: "segredo" },
+    });
   });
 
   it("rejects an e-mail in the wrong format", () => {

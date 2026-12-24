@@ -20,7 +20,9 @@ describe("LoginForm without an auth integration", () => {
     fireEvent.change(screen.getByLabelText("Senha"), { target: { value: "segredo" } });
     fireEvent.click(screen.getByRole("button", { name: "Entrar" }));
 
-    expect(await screen.findByText(AUTH_UNAVAILABLE.login, undefined, { timeout: 3000 })).toBeInTheDocument();
+    expect(
+      await screen.findByText(AUTH_UNAVAILABLE.login, undefined, { timeout: 3000 }),
+    ).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(AUTH_UNAVAILABLE.login);
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(screen.getByLabelText("Senha")).toHaveValue("");
