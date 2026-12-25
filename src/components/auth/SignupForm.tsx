@@ -7,7 +7,6 @@ import { AuthLinkButton } from "./AuthLinkButton";
 import { AuthNotice } from "./AuthNotice";
 import { AuthSubmitButton } from "./AuthSubmitButton";
 import { GoogleButton } from "./GoogleButton";
-import { LovableButton } from "./LovableButton";
 import {
   signupFields,
   validateSignup,
@@ -198,10 +197,6 @@ export function SignupForm({ onGoogle, onLovable, onSubmit }: SignupFormProps = 
         <GoogleButton
           disabled={loading || socialLoading !== null}
           onClick={() => void social("google")}
-        />
-        <LovableButton
-          disabled={loading || socialLoading !== null}
-          onClick={() => void social("lovable")}
         />
         <p className="text-center text-base text-foreground/90">
           Já possui uma conta?{" "}

@@ -45,7 +45,6 @@ describe("LoginForm without an auth integration", () => {
     ["Esqueci minha senha", AUTH_UNAVAILABLE.forgotPassword],
     ["Criar conta", AUTH_UNAVAILABLE.signUp],
     ["Continuar com Google", AUTH_UNAVAILABLE.google],
-    ["Continuar com Lovable", AUTH_UNAVAILABLE.lovable],
   ])("says %s is unavailable", (name, message) => {
     render(<LoginForm />);
 

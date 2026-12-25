@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { EmailVerification } from "@/components/auth/EmailVerification";
 import { useVerificationAddress } from "@/hooks/use-verification-address";
 import { supabase } from "@/integrations/supabase/client";
@@ -8,6 +8,9 @@ import { previewRequest, previewState } from "@/lib/auth-preview";
 import { maskEmail } from "@/lib/auth-validation";
 
 export const Route = createFileRoute("/_auth/verificar-email")({
+  beforeLoad: () => {
+    throw redirect({ to: "/login", replace: true });
+  },
   head: () => ({
     meta: [
       { title: "Sentinel AI — Verificar e-mail" },

@@ -6,7 +6,6 @@ import { AuthLinkButton } from "@/components/auth/AuthLinkButton";
 import { AuthNotice } from "@/components/auth/AuthNotice";
 import { AuthSubmitButton } from "@/components/auth/AuthSubmitButton";
 import { GoogleButton } from "@/components/auth/GoogleButton";
-import { LovableButton } from "@/components/auth/LovableButton";
 import {
   AUTH_UNAVAILABLE,
   emailSchema,
@@ -227,10 +226,6 @@ export function LoginForm({
         <GoogleButton
           disabled={loading || socialLoading !== null}
           onClick={() => void handleSocial("google")}
-        />
-        <LovableButton
-          disabled={loading || socialLoading !== null}
-          onClick={() => void handleSocial("lovable")}
         />
       </div>
 

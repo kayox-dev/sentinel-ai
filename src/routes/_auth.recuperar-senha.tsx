@@ -1,9 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { RecoveryForm } from "@/components/auth/RecoveryForm";
 import { requestPasswordReset } from "@/lib/auth-actions";
 import { previewRequest, previewState } from "@/lib/auth-preview";
 
 export const Route = createFileRoute("/_auth/recuperar-senha")({
+  beforeLoad: () => {
+    throw redirect({ to: "/login", replace: true });
+  },
   head: () => ({
     meta: [
       { title: "Sentinel AI — Recuperar senha" },
