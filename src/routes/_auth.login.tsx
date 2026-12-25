@@ -1,11 +1,11 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
-import { signInWithSocial } from "@/lib/auth-actions";
+import { signInAccount, signInWithSocial } from "@/lib/auth-actions";
 
 import logoSource from "@/assets/brand/sentinel-logo-original.jpeg";
 import { AuthCard } from "@/components/auth/AuthCard";
 
-import { GoogleAccessForm } from "@/components/auth/GoogleAccessForm";
+import { LoginForm } from "@/components/auth/LoginForm";
 
 const title = "Sentinel AI — Acesse sua conta";
 const description =
@@ -31,9 +31,19 @@ export const Route = createFileRoute("/_auth/login")({
 });
 
 function LoginPage() {
+  const navigate = Route.useNavigate();
   return (
     <AuthCard title="Acesse sua conta">
-      <GoogleAccessForm onGoogle={() => signInWithSocial("google")} />
+      <LoginForm
+        onSubmit={async (values) => {
+          const result = await signInAccount(values);
+          if (result.status === "success") await navigate({ to: "/conta", replace: true });
+          return result;
+        }}
+        onGoogle={() => signInWithSocial("google")}
+        onForgotPassword={() => void navigate({ to: "/recuperar-senha" })}
+        onCreateAccount={() => void navigate({ to: "/cadastro" })}
+      />
     </AuthCard>
   );
 }

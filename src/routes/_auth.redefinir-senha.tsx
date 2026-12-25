@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Clock3 } from "lucide-react";
 import { FlowCard } from "@/components/auth/FlowCard";
 import { ResetForm } from "@/components/auth/ResetForm";
@@ -8,9 +8,6 @@ import { updateRecoveredPassword } from "@/lib/auth-actions";
 import { previewRequest, previewState } from "@/lib/auth-preview";
 
 export const Route = createFileRoute("/_auth/redefinir-senha")({
-  beforeLoad: () => {
-    throw redirect({ to: "/login", replace: true });
-  },
   head: () => ({
     meta: [
       { title: "Sentinel AI — Redefinir senha" },

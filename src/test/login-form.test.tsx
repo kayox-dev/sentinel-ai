@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { LoginForm } from "@/components/auth/LoginForm";
@@ -10,6 +10,27 @@ afterEach(() => {
 });
 
 describe("LoginForm without an auth integration", () => {
+  it("oferece e-mail, senha e Google, sem opção Lovable", async () => {
+    const onSubmit = vi.fn(async () => ({ status: "error" as const, message: "Acesso recusado." }));
+    const onGoogle = vi.fn(async () => ({ status: "success" as const }));
+    render(<LoginForm onSubmit={onSubmit} onGoogle={onGoogle} />);
+    expect(screen.getByLabelText("E-mail corporativo")).toBeInTheDocument();
+    expect(screen.getByLabelText("Senha")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Lovable/ })).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText("E-mail corporativo"), {
+      target: { value: "nome@empresa.com" },
+    });
+    fireEvent.change(screen.getByLabelText("Senha"), { target: { value: "segredo" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Entrar$/ }));
+    expect(await screen.findByText("Acesso recusado.")).toBeInTheDocument();
+    expect(onSubmit).toHaveBeenCalledWith({ email: "nome@empresa.com", password: "segredo" });
+    expect(screen.getByLabelText("Senha")).toHaveValue("");
+    await act(async () => {
+      fireEvent.click(screen.getByRole("button", { name: "Continuar com Google" }));
+    });
+    expect(onGoogle).toHaveBeenCalledTimes(1);
+  });
+
   it("sends nothing and says access is unavailable after a valid submit", async () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     render(<LoginForm />);
