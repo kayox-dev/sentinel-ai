@@ -20,8 +20,8 @@ vi.mock("@tanstack/react-router", () => ({
 
 afterEach(cleanup);
 
-describe("Acesso exclusivo pelo Google", () => {
-  it.each([false, true])("oferece somente Google no acesso (cadastro: %s)", (signup) => {
+describe("GoogleAccessForm", () => {
+  it.each([false, true])("renderiza somente o botão Google, sem campos de credenciais (cadastro: %s)", (signup) => {
     render(<GoogleAccessForm signup={signup} onGoogle={vi.fn()} />);
     expect(screen.getAllByRole("button")).toHaveLength(1);
     expect(screen.getByRole("button", { name: "Continuar com Google" })).toBeEnabled();

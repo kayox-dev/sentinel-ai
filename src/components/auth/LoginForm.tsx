@@ -19,8 +19,8 @@ import {
 
 export interface LoginFormProps {
   /**
-   * Integration points for the future auth step. While they are not provided, every
-   * action only tells the person that it is not available: nothing leaves the browser.
+   * Optional handlers keep the form reusable. Current routes provide real auth actions;
+   * without a handler, the fallback only announces unavailability and sends nothing.
    */
   onSubmit?: (values: LoginValues) => Promise<AuthActionResult>;
   onGoogle?: () => Promise<AuthActionResult>;

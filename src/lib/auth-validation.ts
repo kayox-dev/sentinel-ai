@@ -39,7 +39,7 @@ export function validateLogin(input: { email: string; password: string }): Login
   return { ok: false, errors };
 }
 
-/** Result of an auth action. No action is wired to a real service in this stage. */
+/** Result of an auth action. Routes use real services; unavailable is reserved for optional fallbacks. */
 export type AuthActionResult =
   | { status: "success" }
   | { status: "unavailable"; message: string }

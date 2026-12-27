@@ -9,7 +9,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("LoginForm without an auth integration", () => {
+describe("LoginForm", () => {
   it("oferece e-mail, senha e Google, sem opção Lovable", async () => {
     const onSubmit = vi.fn(async () => ({ status: "error" as const, message: "Acesso recusado." }));
     const onGoogle = vi.fn(async () => ({ status: "success" as const }));
